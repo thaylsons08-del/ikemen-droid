@@ -422,12 +422,16 @@ public class ControllerOverlay extends RelativeLayout {
         android.util.Log.i("ControllerOverlay", String.format("DEBUG: virtualDeviceID = %d", virtualDeviceId));
         SDLControllerManager.nativeRemoveJoystick(virtualDeviceId);
         ensureJoystickAlive();
-        // Initialize the joysticks
-        JoystickOverlay ls = findViewById(R.id.left_analog);
-        ls.setAttrs(virtualDeviceId, 0, 1);
+        // Initialize joysticks only if they exist in the layout
+JoystickOverlay ls = findViewById(R.id.left_analog);
+if (ls != null) {
+    ls.setAttrs(virtualDeviceId, 0, 1);
+}
 
-        JoystickOverlay rs = findViewById(R.id.right_analog);
-        rs.setAttrs(virtualDeviceId, 2, 3);
+JoystickOverlay rs = findViewById(R.id.right_analog);
+if (rs != null) {
+    rs.setAttrs(virtualDeviceId, 2, 3);
+}
 
         for (int i = 0; i < 6; i++) {
             SDLControllerManager.onNativeJoy(virtualDeviceId, i, 0.00390625f);
